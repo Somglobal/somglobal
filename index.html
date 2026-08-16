@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomShop - Online Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 70px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 12px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .cart-btn {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 450px;
+            padding: 60px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #eaf2ff, #fff);
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #2563eb;
+        }
+
+        .hero-content p {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .shop-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .hero-icon {
+            font-size: 180px;
+        }
+
+        /* SECTION */
+        .section {
+            padding: 60px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        /* CATEGORIES */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .category p {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,.07);
+            transition: .3s;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-image {
+            height: 220px;
+            background: #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 90px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #f59e0b;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            margin-bottom: 15px;
+        }
+
+        .new-price {
+            color: #2563eb;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .add-cart {
+            width: 100%;
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .add-cart:hover {
+            background: #1d4ed8;
+        }
+
+        /* OFFER */
+        .offer {
+            margin: 10px 7% 60px;
+            padding: 50px;
+            border-radius: 15px;
+            background: #2563eb;
+            color: white;
+            text-align: center;
+        }
+
+        .offer h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .offer p {
+            margin-bottom: 20px;
+        }
+
+        .offer button {
+            background: white;
+            color: #2563eb;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111827;
+            color: white;
+            padding: 50px 7% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #aaa;
+            line-height: 2;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #888;
+        }
+
+        /* MOBILE */
+        @media(max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-icon {
+                font-size: 100px;
+                margin-top: 30px;
+            }
+
+            .categories,
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .section {
+                padding: 45px 20px;
+            }
+
+            .categories,
+            .products,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer {
+                margin: 10px 20px 40px;
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            SomShop
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="cart-btn">
+            🛒 Cart <span id="cartCount">0</span>
+        </button>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Shop Everything
+                <span>You Love</span>
+            </h1>
+
+            <p>
+                Discover quality products at affordable prices.
+                Order your favorite products easily through WhatsApp.
+            </p>
+
+            <button class="shop-btn"
+                    onclick="goToProducts()">
+                Shop Now →
+            </button>
+
+        </div>
+
+        <div class="hero-icon">
+            🛍️
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+
+        <h2 class="section-title">
+            Shop By Category
+        </h2>
+
+        <div class="categories">
+
+            <div class="category">
+                <div class="category-icon">📱</div>
+                <h3>Electronics</h3>
+                <p>120+ Products</p>
+            </div>
+
+            <div class="category">
+                <div class="category-icon">👕</div>
+                <h3>Fashion</h3>
+                <p>250+ Products</p>
+            </div>
+
+            <div class="category">
+                <div class="category-icon">💄</div>
+                <h3>Beauty</h3>
+                <p>100+ Products</p>
+            </div>
+
+            <div class="category">
+                <div class="category-icon">🏠</div>
+                <h3>Home</h3>
+                <p>180+ Products</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products">
+
+        <h2 class="section-title">
+            Popular Products
+        </h2>
+
+        <div class="products">
+
+            <!-- 1 -->
+            <div class="product">
+
+                <div class="product-image">📱</div>
+
+                <div class="product-info">
+
+                    <h3>Smart Phone</h3>
+
+                    <div class="rating">★★★★★</div>
+
+                    <div class="price">
+                        <span class="new-price">$299</span>
+                        <span class="old-price">$350</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Smart Phone', '299')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 2 -->
+            <div class="product">
+
+                <div class="product-image">🎧</div>
+
+                <div class="product-info">
+
+                    <h3>Wireless Headphones</h3>
+
+                    <div class="rating">★★★★☆</div>
+
+                    <div class="price">
+                        <span class="new-price">$59</span>
+                        <span class="old-price">$80</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Wireless Headphones', '59')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3 -->
+            <div class="product">
+
+                <div class="product-image">👟</div>
+
+                <div class="product-info">
+
+                    <h3>Running Shoes</h3>
+
+                    <div class="rating">★★★★★</div>
+
+                    <div class="price">
+                        <span class="new-price">$75</span>
+                        <span class="old-price">$100</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Running Shoes', '75')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 4 -->
+            <div class="product">
+
+                <div class="product-image">⌚</div>
+
+                <div class="product-info">
+
+                    <h3>Smart Watch</h3>
+
+                    <div class="rating">★★★★☆</div>
+
+                    <div class="price">
+                        <span class="new-price">$99</span>
+                        <span class="old-price">$130</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Smart Watch', '99')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 5 -->
+            <div class="product">
+
+                <div class="product-image">💻</div>
+
+                <div class="product-info">
+
+                    <h3>Laptop</h3>
+
+                    <div class="rating">★★★★★</div>
+
+                    <div class="price">
+                        <span class="new-price">$699</span>
+                        <span class="old-price">$799</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Laptop', '699')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 6 -->
+            <div class="product">
+
+                <div class="product-image">🎒</div>
+
+                <div class="product-info">
+
+                    <h3>Travel Backpack</h3>
+
+                    <div class="rating">★★★★☆</div>
+
+                    <div class="price">
+                        <span class="new-price">$45</span>
+                        <span class="old-price">$60</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Travel Backpack', '45')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 7 -->
+            <div class="product">
+
+                <div class="product-image">📷</div>
+
+                <div class="product-info">
+
+                    <h3>Digital Camera</h3>
+
+                    <div class="rating">★★★★★</div>
+
+                    <div class="price">
+                        <span class="new-price">$499</span>
+                        <span class="old-price">$550</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Digital Camera', '499')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 8 -->
+            <div class="product">
+
+                <div class="product-image">🕶️</div>
+
+                <div class="product-info">
+
+                    <h3>Premium Sunglasses</h3>
+
+                    <div class="rating">★★★★☆</div>
+
+                    <div class="price">
+                        <span class="new-price">$35</span>
+                        <span class="old-price">$50</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="orderProduct('Premium Sunglasses', '35')">
+                        🛒 Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFER -->
+    <section class="offer">
+
+        <h2>Special Offer 🎉</h2>
+
+        <p>
+            Get amazing products at special prices.
+        </p>
+
+        <button onclick="orderProduct('Special Offer', '0')">
+            Order Now
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>SomShop</h3>
+                <p>
+                    Your trusted online shopping store.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <p>Home</p>
+                <p>Products</p>
+                <p>Categories</p>
+            </div>
+
+            <div>
+                <h3>Customer Service</h3>
+                <p>Help Center</p>
+                <p>Shipping</p>
+                <p>Returns</p>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>📞 +252 61 5597178</p>
+                <p>📧 info@somshop.com</p>
+                <p>📍 Mogadishu, Somalia</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 SomShop. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        let cartCount = 0;
+
+        function orderProduct(productName, price) {
+
+            cartCount++;
+
+            document.getElementById("cartCount").innerText = cartCount;
+
+            const phone = "252615597178";
+
+            let message =
+                "Hello SomShop 👋\n\n" +
+                "I want to order:\n" +
+                "Product: " + productName + "\n" +
+                "Price: $" + price + "\n\n" +
+                "Please confirm my order.";
+
+            const whatsapp =
+                "https://wa.me/" +
+                phone +
+                "?text=" +
+                encodeURIComponent(message);
+
+            window.open(whatsapp, "_blank");
+        }
+
+
+        function goToProducts() {
+
+            document
+                .getElementById("products")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+    </script>
+
+</body>
+</html>
